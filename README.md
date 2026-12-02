@@ -21,5 +21,5 @@
 
 ## 3. Clonagem do Repositório
 ```bash
-git clone [https://github.com/Adrian-JrP/jogo-21-cpe.git](https://github.com/Adrian-JrP/jogo-21-cpe.git)
-cd jogo-21-cpe
+git clone https://github.com/Adrian-JrP/trabalho_final-jogo-21.git
+cd trabalho_final-jogo-21
