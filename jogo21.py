@@ -62,28 +62,28 @@ def sortear_poder():
 # 5. FUNÇÃO QUE EXECUTA O EFEITO DO PODER (Serve para Você e para o Computador)
 # ==============================================================================
 def executar_poder(poder, quem_usa, mao_propria, mao_rival, baralho):
-    print(f"\n⚡ {quem_usa} ativou: [{poder['nome']}]!")
+    print(f"\n {quem_usa} ativou: [{poder['nome']}]!")
     
     # PODER 1: Olha a última carta do baralho (índice -1) sem removê-la
     if poder["id"] == "espiar":
         topo = baralho[-1]
         if quem_usa == "VOCÊ":
-            print(f"🔮 Topo do baralho: [{topo['nome']}{topo['naipe']}] (vale {topo['valor']})")
+            print(f" Topo do baralho: [{topo['nome']}{topo['naipe']}] (vale {topo['valor']})")
         # Se o computador usar e perceber que vai estourar 21, ele descarta a carta do topo
         elif calcular_pontos(mao_propria) + topo["valor"] > 21:
             baralho.pop()
-            print("💻 COMPUTADOR: 'Carta ruim no topo... Descartei ela!'")
+            print(" COMPUTADOR: 'Carta ruim no topo... Descartei ela!'")
 
     # PODER 2: Remove a última carta da própria mão usando .pop()
     elif poder["id"] == "reciclar" and len(mao_propria) > 0:
         lixo = mao_propria.pop()
-        print(f"🗑️ Carta descartada: [{lixo['nome']}{lixo['naipe']}]")
+        print(f" Carta descartada: [{lixo['nome']}{lixo['naipe']}]")
 
     # PODER 3: Tira uma carta do baralho e adiciona (.append) na mão do adversário
     elif poder["id"] == "sabotar":
         carta = baralho.pop()
         mao_rival.append(carta)
-        print(f"💣 Uma carta [{carta['nome']}{carta['naipe']}] foi jogada na mão do adversário!")
+        print(f" Uma carta [{carta['nome']}{carta['naipe']}] foi jogada na mão do adversário!")
 
     # PODER 4: Procura no baralho a primeira carta com valor <= 4 e puxa ela
     elif poder["id"] == "sorte":
@@ -91,7 +91,7 @@ def executar_poder(poder, quem_usa, mao_propria, mao_rival, baralho):
             if baralho[i]["valor"] <= 4:
                 boa = baralho.pop(i)  # Remove da posição específica 'i'
                 mao_propria.append(boa)
-                print(f"🍀 Carta baixa puxada: [{boa['nome']}{boa['naipe']}]")
+                print(f" Carta baixa puxada: [{boa['nome']}{boa['naipe']}]")
                 break
     time.sleep(1)
 
@@ -107,7 +107,7 @@ def salvamento_emergencia(quem, mao, mochila):
     for i in range(len(mochila)):
         if mochila[i]["id"] == "reciclar":
             if quem == "VOCÊ":
-                resp = input("\n⚠️ PASSOU DE 21! Usar [Reciclagem] da mochila para se salvar? [S/N]: ").upper()
+                resp = input("\n PASSOU DE 21! Usar [Reciclagem] da mochila para se salvar? [S/N]: ").upper()
                 if resp != "S":
                     return True  # Não quis usar, então confirma que estourou (True)
             poder = mochila.pop(i)  # Gasta o poder da mochila
@@ -176,13 +176,13 @@ def jogar_rodada(rodada, placar, mochila_j, mochila_c):
             mostrar_mao("Você", mao_j)
             
             # Lista os poderes disponíveis na mochila do jogador
-            print("🎒 SEUS PODERES ACUMULADOS:")
+            print(" SEUS PODERES ACUMULADOS:")
             for idx, p in enumerate(mochila_j):
                 print(f"   [{idx + 3}] {p['nome']}")
             print("-" * 55)
 
             if calcular_pontos(mao_j) == 21:
-                print("🎯 21 CRAVADO! Você parou.")
+                print(" 21 CRAVADO! Você parou.")
                 parou_j = True
             else:
                 op = input("[1] Comprar | [2] Parar | [3+] Usar Poder: ")
@@ -190,7 +190,7 @@ def jogar_rodada(rodada, placar, mochila_j, mochila_c):
                 if op == "1":
                     nova = baralho.pop()
                     mao_j.append(nova)
-                    print(f"\n🃏 Comprou: [{nova['nome']}{nova['naipe']}]")
+                    print(f"\n Comprou: [{nova['nome']}{nova['naipe']}]")
                     mostrar_mao("Você", mao_j)
                     # Checa se estourou e se não conseguiu se salvar com poder
                     if salvamento_emergencia("VOCÊ", mao_j, mochila_j):
@@ -221,13 +221,13 @@ def jogar_rodada(rodada, placar, mochila_j, mochila_c):
     pj, pc = calcular_pontos(mao_j), calcular_pontos(mao_c)
 
     if pj > 21 or (pc <= 21 and pc > pj):
-        print("\n❌ DERROTA! Ponto para o Computador.")
+        print("\n DERROTA! Ponto para o Computador.")
         placar["C"] += 1
     elif pc > 21 or pj > pc:
-        print("\n🏆 VITÓRIA! Ponto para Você.")
+        print("\n VITÓRIA! Ponto para Você.")
         placar["J"] += 1
     else:
-        print("\n🤝 EMPATE!")
+        print("\n EMPATE!")
 
 # ==============================================================================
 # 9. BLOCO DE EXECUÇÃO PRINCIPAL (Inicia o jogo e controla o loop de rodadas)
