@@ -124,7 +124,7 @@ def jogada_computador(mao_comp, mao_jog, baralho, mochila_comp):
     for i in range(len(mochila_comp)):
         p = mochila_comp[i]
         # Usa sabotagem se já tiver 13 ou mais pontos
-        if p["id"] == "sabotar" and pts_comp >= 13:
+        if p["id"] == "sabotar" :
             executar_poder(mochila_comp.pop(i), "COMPUTADOR", mao_comp, mao_jog, baralho)
             return False  # False indica que o computador NÃO parou ainda
         # Usa sorte pequena se estiver perto de 21 (entre 17 e 20)
@@ -132,7 +132,7 @@ def jogada_computador(mao_comp, mao_jog, baralho, mochila_comp):
             executar_poder(mochila_comp.pop(i), "COMPUTADOR", mao_comp, mao_jog, baralho)
             return False
         # Usa espiar antes de comprar carta
-        if p["id"] == "espiar" and pts_comp >= 12:
+        if p["id"] == "espiar":
             executar_poder(mochila_comp.pop(i), "COMPUTADOR", mao_comp, mao_jog, baralho)
             break
 
