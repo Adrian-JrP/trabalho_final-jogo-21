@@ -172,7 +172,7 @@ def jogar_rodada(rodada, placar, mochila_j, mochila_c):
         
         # --- TURNO DO JOGADOR ---
         if not parou_j:
-            print(f"\n{'-'*55}\n💻 COMPUTADOR -> PONTOS: [ {calcular_pontos(mao_c)} / 21 ] | Cartas ocultas: {len(mao_c)}")
+            print(f"\n{'-'*55}\n COMPUTADOR -> PONTOS: [ {calcular_pontos(mao_c)} / 21 ] | Cartas ocultas: {len(mao_c)}")
             mostrar_mao("Você", mao_j)
             
             # Lista os poderes disponíveis na mochila do jogador
