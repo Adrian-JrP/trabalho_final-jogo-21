@@ -1,4 +1,4 @@
-# Jogo de 21 (Blackjack) - Edição Poderes vs. Computador Malvado
+# Jogo de 21 
 
 ## 1. Descrição do Projeto
 * **Autor:** [João Pedro Rodrigues Moreira]
