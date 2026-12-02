@@ -106,10 +106,7 @@ def salvamento_emergencia(quem, mao, mochila):
     # Procura na mochila se o jogador/computador tem o poder "reciclar" guardado
     for i in range(len(mochila)):
         if mochila[i]["id"] == "reciclar":
-            if quem == "VOCÊ":
-                resp = input("\n PASSOU DE 21! Usar [Reciclagem] da mochila para se salvar? [S/N]: ").upper()
-                if resp != "S":
-                    return True  # Não quis usar, então confirma que estourou (True)
+            # O jogador tem o Reciclar na mochila, e vai usar para evitar de perder the big game
             poder = mochila.pop(i)  # Gasta o poder da mochila
             executar_poder(poder, quem, mao, [], [])
             return calcular_pontos(mao) > 21  # Verifica se ainda está acima de 21
